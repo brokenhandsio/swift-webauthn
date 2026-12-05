@@ -218,48 +218,32 @@ struct RSAPublicKeyData: PublicKey, Sendable {
 
 struct OKPPublicKey: PublicKey, Sendable {
     let algorithm: COSEAlgorithmIdentifier
-    let curve: COSECurve
-    /// The public key bytes (32 bytes for Ed25519).
-    let publicKeyBytes: [UInt8]
+    let publicKey: Curve25519.Signing.PublicKey
 
     init(publicKeyObject: CBOR, algorithm: COSEAlgorithmIdentifier) throws(WebAuthnError) {
         self.algorithm = algorithm
         guard let curveRaw = publicKeyObject[COSEKey.crv.cbor],
             case .unsignedInt(let curve) = curveRaw,
-            let coseCurve = COSECurve(rawValue: curve)
+            COSECurve(rawValue: curve) == .ed25519
         else {
             throw .invalidCurve
         }
-        self.curve = coseCurve
         guard let xCoordRaw = publicKeyObject[COSEKey.x.cbor],
-            case .byteString(let publicKeyBytes) = xCoordRaw
+            case .byteString(let publicKeyBytes) = xCoordRaw,
+            // Reject malformed keys at registration time rather than on first authentication.
+            let publicKey = try? Curve25519.Signing.PublicKey(rawRepresentation: publicKeyBytes)
         else {
             throw .invalidXCoordinate
         }
-        // Reject malformed keys at registration time rather than on first authentication.
-        switch coseCurve {
-        case .ed25519:
-            guard (try? Curve25519.Signing.PublicKey(rawRepresentation: publicKeyBytes)) != nil else {
-                throw .invalidXCoordinate
-            }
-        default:
-            throw .invalidCurve
-        }
-        self.publicKeyBytes = publicKeyBytes
+        self.publicKey = publicKey
     }
 
     func verify(signature: some DataProtocol, data: some DataProtocol) throws {
         guard algorithm == .algEdDSA else {
             throw WebAuthnError.unsupportedCredentialPublicKeyAlgorithm
         }
-        switch curve {
-        case .ed25519:
-            let publicKey = try Curve25519.Signing.PublicKey(rawRepresentation: publicKeyBytes)
-            guard publicKey.isValidSignature(signature, for: data) else {
-                throw WebAuthnError.invalidSignature
-            }
-        default:
-            throw WebAuthnError.invalidCurve
+        guard publicKey.isValidSignature(signature, for: data) else {
+            throw WebAuthnError.invalidSignature
         }
     }
 }
