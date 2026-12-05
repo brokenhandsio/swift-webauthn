@@ -77,15 +77,13 @@ enum CredentialPublicKey: Sendable {
             throw WebAuthnError.unsupportedCOSEAlgorithm
         }
 
-        // Currently we only support elliptic curve algorithms
         switch keyType {
         case .ellipticKey:
             self = try .ec2(EC2PublicKey(publicKeyObject: publicKeyObject, algorithm: algorithm))
         case .rsaKey:
             self = try .rsa(RSAPublicKeyData(publicKeyObject: publicKeyObject, algorithm: algorithm))
         case .octetKey:
-            // self = try .okp(OKPPublicKey(publicKeyObject: publicKeyObject, algorithm: algorithm))
-            throw WebAuthnError.unsupported
+            self = try .okp(OKPPublicKey(publicKeyObject: publicKeyObject, algorithm: algorithm))
         }
     }
 
@@ -218,29 +216,34 @@ struct RSAPublicKeyData: PublicKey, Sendable {
     }
 }
 
-/// Currently not in use
 struct OKPPublicKey: PublicKey, Sendable {
     let algorithm: COSEAlgorithmIdentifier
-    let curve: UInt64
-    let xCoordinate: [UInt8]
+    let publicKey: Curve25519.Signing.PublicKey
 
     init(publicKeyObject: CBOR, algorithm: COSEAlgorithmIdentifier) throws(WebAuthnError) {
         self.algorithm = algorithm
-        // Curve is key -1, stored as `.negativeInt(0)`.
-        guard let curveRaw = publicKeyObject[.negativeInt(0)], case .unsignedInt(let curve) = curveRaw else {
+        guard let curveRaw = publicKeyObject[COSEKey.crv.cbor],
+            case .unsignedInt(let curve) = curveRaw,
+            COSECurve(rawValue: curve) == .ed25519
+        else {
             throw .invalidCurve
         }
-        self.curve = curve
-        // X Coordinate is key -2, stored as `.negativeInt(1)`.
-        guard let xCoordRaw = publicKeyObject[.negativeInt(1)],
-            case .byteString(let xCoordinateBytes) = xCoordRaw
+        guard let xCoordRaw = publicKeyObject[COSEKey.x.cbor],
+            case .byteString(let publicKeyBytes) = xCoordRaw,
+            // Reject malformed keys at registration time rather than on first authentication.
+            let publicKey = try? Curve25519.Signing.PublicKey(rawRepresentation: publicKeyBytes)
         else {
             throw .invalidXCoordinate
         }
-        xCoordinate = xCoordinateBytes
+        self.publicKey = publicKey
     }
 
     func verify(signature: some DataProtocol, data: some DataProtocol) throws {
-        throw WebAuthnError.unsupported
+        guard algorithm == .algEdDSA else {
+            throw WebAuthnError.unsupportedCredentialPublicKeyAlgorithm
+        }
+        guard publicKey.isValidSignature(signature, for: data) else {
+            throw WebAuthnError.invalidSignature
+        }
     }
 }

@@ -80,6 +80,15 @@ struct TestCredentialPublicKeyBuilder {
             .yCoordiante(TestECCKeyPair.publicKeyYCoordinate)
     }
 
+    func validMockEdDSA() -> Self {
+        return
+            self
+            .kty(.octetKey)
+            .crv(.ed25519)
+            .alg(.algEdDSA)
+            .xCoordinate(TestEdDSAKeyPair.publicKeyXCoordinate)
+    }
+
     func validMockRSA() -> Self {
         return
             self

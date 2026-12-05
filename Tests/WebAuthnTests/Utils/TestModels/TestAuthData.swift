@@ -76,6 +76,19 @@ struct TestAuthDataBuilder {
             .extensions([UInt8](repeating: 0, count: 20))
     }
 
+    func validMockEdDSA() -> Self {
+        self
+            .relyingPartyIDHash(fromRelyingPartyID: "example.com")
+            .flags(0b11000101)
+            .counter([0b00000000, 0b00000000, 0b00000000, 0b00000000])
+            .attestedCredData(
+                credentialIDLength: [0b00000000, 0b00000001],
+                credentialID: [0b00000001],
+                credentialPublicKey: TestCredentialPublicKeyBuilder().validMockEdDSA().buildAsByteArray()
+            )
+            .extensions([UInt8](repeating: 0, count: 20))
+    }
+
     func validMockRSA() -> Self {
         self
             .relyingPartyIDHash(fromRelyingPartyID: "example.com")

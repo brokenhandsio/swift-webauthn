@@ -68,6 +68,12 @@ struct TestAttestationObjectBuilder {
         return temp
     }
 
+    func validMockEdDSA() -> Self {
+        var temp = self.keyAgnosticBase()
+        temp.wrapped.authData = .structured(TestAuthDataBuilder().validMockEdDSA().build())
+        return temp
+    }
+
     func validMockRSA() -> Self {
         var temp = self.keyAgnosticBase()
         temp.wrapped.authData = .structured(TestAuthDataBuilder().validMockRSA().build())

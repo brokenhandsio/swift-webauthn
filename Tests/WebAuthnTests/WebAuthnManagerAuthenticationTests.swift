@@ -59,6 +59,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfCredentialTypeIsInvalid(keyConfiguration: TestKeyConfiguration) throws {
         #expect(throws: WebAuthnError.invalidAssertionCredentialType) {
@@ -73,6 +74,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfClientDataJSONDecodingFails(keyConfiguration: TestKeyConfiguration) throws {
         #expect(throws: DecodingError.self) {
@@ -87,6 +89,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfCeremonyTypeDoesNotMatch(keyConfiguration: TestKeyConfiguration) throws {
         var clientDataJSON = TestClientDataJSON()
@@ -103,6 +106,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfRelyingPartyIDHashDoesNotMatch(keyConfiguration: TestKeyConfiguration) throws {
         #expect(throws: WebAuthnError.relyingPartyIDHashDoesNotMatch) {
@@ -121,6 +125,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfUserPresentFlagIsNotSet(keyConfiguration: TestKeyConfiguration) throws {
         #expect(throws: WebAuthnError.userPresentFlagNotSet) {
@@ -139,6 +144,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfUserIsNotVerified(keyConfiguration: TestKeyConfiguration) throws {
         #expect(throws: WebAuthnError.userVerifiedFlagNotSet) {
@@ -158,6 +164,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfCredentialCounterIsNotUpToDate(keyConfiguration: TestKeyConfiguration) throws {
         #expect(throws: WebAuthnError.potentialReplayAttack) {
@@ -177,6 +184,7 @@ struct WebAuthnManagerAuthenticationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationSucceeds(keyConfiguration: TestKeyConfiguration) throws {
         let credentialID = TestConstants.mockCredentialID
