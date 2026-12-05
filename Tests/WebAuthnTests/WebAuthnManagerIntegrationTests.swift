@@ -27,6 +27,7 @@ struct WebAuthnManagerIntegrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func registrationAndAuthenticationSucceeds(keyConfiguration: TestKeyConfiguration) async throws {
         let configuration = WebAuthnManager.Configuration(

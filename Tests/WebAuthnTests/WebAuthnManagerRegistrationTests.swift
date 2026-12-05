@@ -84,6 +84,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfCeremonyTypeDoesNotMatch(keyConfiguration: TestKeyConfiguration) async throws {
         var clientDataJSON = TestClientDataJSON()
@@ -99,6 +100,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfChallengeDoesNotMatch(keyConfiguration: TestKeyConfiguration) async throws {
         var clientDataJSON = TestClientDataJSON()
@@ -115,6 +117,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfOriginDoesNotMatch(keyConfiguration: TestKeyConfiguration) async throws {
         var clientDataJSON = TestClientDataJSON()
@@ -131,6 +134,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsWithInvalidCredentialCreationType(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.invalidCredentialCreationType) {
@@ -144,6 +148,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfClientDataJSONDecodingFails(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: DecodingError.self) {
@@ -164,6 +169,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfAuthDataIsInvalid(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.invalidAuthData) {
@@ -179,6 +185,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfFmtIsInvalid(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.invalidFmt) {
@@ -194,6 +201,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfAttStmtIsMissing(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.missingAttStmt) {
@@ -209,6 +217,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfAuthDataIsTooShort(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.authDataTooShort) {
@@ -224,6 +233,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfAttestedCredentialDataFlagIsSetButThereIsNoCredentialData(keyConfiguration: TestKeyConfiguration)
         async throws
@@ -246,6 +256,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfAttestedCredentialDataFlagIsNotSetButThereIsCredentialData(keyConfiguration: TestKeyConfiguration)
         async throws
@@ -267,6 +278,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfExtensionDataFlagIsSetButThereIsNoExtensionData(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.extensionDataMissing) {
@@ -282,6 +294,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfCredentialIdIsTooShort(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.credentialIDTooShort) {
@@ -305,6 +318,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfRelyingPartyIDHashDoesNotMatch(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.relyingPartyIDHashDoesNotMatch) {
@@ -320,6 +334,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfUserPresentFlagIsNotSet(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.userPresentFlagNotSet) {
@@ -335,6 +350,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfUserVerificationFlagIsNotSetButRequired(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.userVerificationRequiredButFlagNotSet) {
@@ -351,6 +367,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfAttFmtIsNoneButAttStmtIsIncluded(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.attestationStatementMustBeEmpty) {
@@ -368,6 +385,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationFailsIfRawIDIsTooLong(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.credentialRawIDTooLong) {
@@ -381,6 +399,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishAuthenticationFailsIfCredentialIDTooLong(keyConfiguration: TestKeyConfiguration) async throws {
         /// This should succeed as it's on the border of being acceptable
@@ -419,6 +438,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationSucceeds(keyConfiguration: TestKeyConfiguration) async throws {
         let credentialID: [UInt8] = [0, 1, 0, 1, 0, 1]
@@ -443,6 +463,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func credentialAAGUIDAccessorReturnsCorrectValue(keyConfiguration: TestKeyConfiguration) async throws {
         let testAAGUID = AAGUID(uuidString: "dd4ec289-e01d-41c9-bb89-70fa845d4bf2")!
@@ -481,6 +502,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func credentialAAGUIDAccessorReturnsAnonymousByDefault(keyConfiguration: TestKeyConfiguration) async throws {
         // When no AAGUID is specified, it defaults to .anonymous
@@ -512,6 +534,7 @@ struct WebAuthnManagerRegistrationTests {
     @Test(arguments: [
         TestKeyConfiguration.ecdsa,
         TestKeyConfiguration.rsa,
+        TestKeyConfiguration.eddsa,
     ])
     func finishRegistrationRejectsOneByteCredentialPublicKey(keyConfiguration: TestKeyConfiguration) async throws {
         await #expect(throws: WebAuthnError.invalidKeyType) {
