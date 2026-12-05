@@ -19,7 +19,7 @@ import Foundation
 
 /// The Key Type derived from the IANA COSE AuthData
 enum COSEKeyType: UInt64, RawRepresentable, Sendable {
-    /// OctetKey is an Octet Key
+    /// OctetKey is an Octet Key Pair (OKP)
     case octetKey = 1
     /// EllipticKey is an Elliptic Curve Public Key
     case ellipticKey = 2
