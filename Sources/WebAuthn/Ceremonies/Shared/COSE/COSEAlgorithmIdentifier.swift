@@ -59,7 +59,9 @@ public enum COSEAlgorithmIdentifier: Int, RawRepresentable, CaseIterable, Codabl
         case .algRS1:
             return Insecure.SHA1.hash(data: data) == compareHash
         case .algEdDSA:
-            // EdDSA signs the message directly and has no associated digest.
+            // EdDSA signs the message directly and has no associated digest,
+            // so there is no hash to compare against. Always fail rather than
+            // silently picking an arbitrary hash function.
             return false
         }
     }
