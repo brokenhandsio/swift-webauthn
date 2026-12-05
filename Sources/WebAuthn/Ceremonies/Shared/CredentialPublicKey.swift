@@ -220,7 +220,7 @@ struct OKPPublicKey: PublicKey, Sendable {
     let algorithm: COSEAlgorithmIdentifier
     let curve: COSECurve
     /// The public key bytes (32 bytes for Ed25519).
-    let xCoordinate: [UInt8]
+    let publicKeyBytes: [UInt8]
 
     init(publicKeyObject: CBOR, algorithm: COSEAlgorithmIdentifier) throws(WebAuthnError) {
         self.algorithm = algorithm
@@ -232,20 +232,20 @@ struct OKPPublicKey: PublicKey, Sendable {
         }
         self.curve = coseCurve
         guard let xCoordRaw = publicKeyObject[COSEKey.x.cbor],
-            case .byteString(let xCoordinateBytes) = xCoordRaw
+            case .byteString(let publicKeyBytes) = xCoordRaw
         else {
             throw .invalidXCoordinate
         }
         // Reject malformed keys at registration time rather than on first authentication.
         switch coseCurve {
         case .ed25519:
-            guard (try? Curve25519.Signing.PublicKey(rawRepresentation: xCoordinateBytes)) != nil else {
+            guard (try? Curve25519.Signing.PublicKey(rawRepresentation: publicKeyBytes)) != nil else {
                 throw .invalidXCoordinate
             }
         default:
             throw .invalidCurve
         }
-        xCoordinate = xCoordinateBytes
+        self.publicKeyBytes = publicKeyBytes
     }
 
     func verify(signature: some DataProtocol, data: some DataProtocol) throws {
@@ -254,7 +254,7 @@ struct OKPPublicKey: PublicKey, Sendable {
         }
         switch curve {
         case .ed25519:
-            let publicKey = try Curve25519.Signing.PublicKey(rawRepresentation: xCoordinate)
+            let publicKey = try Curve25519.Signing.PublicKey(rawRepresentation: publicKeyBytes)
             guard publicKey.isValidSignature(signature, for: data) else {
                 throw WebAuthnError.invalidSignature
             }
