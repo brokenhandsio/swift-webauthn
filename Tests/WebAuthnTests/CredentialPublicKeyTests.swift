@@ -35,4 +35,31 @@ struct CredentialPublicKeyTests {
         }
         #expect(accepted.isEmpty, "accepted as keys: \(accepted.prefix(5))")
     }
+
+    @Test
+    func validEdDSAKeyIsAccepted() throws {
+        let bytes = TestCredentialPublicKeyBuilder().validMockEdDSA().buildAsByteArray()
+        guard case .okp = try CredentialPublicKey(publicKeyBytes: bytes) else {
+            Issue.record("expected an OKP key")
+            return
+        }
+    }
+
+    @Test(arguments: [0, 31, 33, 64])
+    func eddsaKeyWithWrongLengthIsRejected(length: Int) {
+        let bytes = TestCredentialPublicKeyBuilder().validMockEdDSA()
+            .xCoordinate(Array(repeating: 0x01, count: length))
+            .buildAsByteArray()
+        #expect(throws: WebAuthnError.invalidXCoordinate) {
+            try CredentialPublicKey(publicKeyBytes: bytes)
+        }
+    }
+
+    @Test
+    func okpKeyWithNonEdwardsCurveIsRejected() {
+        let bytes = TestCredentialPublicKeyBuilder().validMockEdDSA().crv(.p256).buildAsByteArray()
+        #expect(throws: WebAuthnError.invalidCurve) {
+            try CredentialPublicKey(publicKeyBytes: bytes)
+        }
+    }
 }

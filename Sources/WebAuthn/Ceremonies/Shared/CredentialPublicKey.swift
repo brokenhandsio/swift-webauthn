@@ -236,6 +236,15 @@ struct OKPPublicKey: PublicKey, Sendable {
         else {
             throw .invalidXCoordinate
         }
+        // Reject malformed keys at registration time rather than on first authentication.
+        switch coseCurve {
+        case .ed25519:
+            guard (try? Curve25519.Signing.PublicKey(rawRepresentation: xCoordinateBytes)) != nil else {
+                throw .invalidXCoordinate
+            }
+        default:
+            throw .invalidCurve
+        }
         xCoordinate = xCoordinateBytes
     }
 
