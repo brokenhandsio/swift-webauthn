@@ -45,8 +45,8 @@ public enum COSEAlgorithmIdentifier: Int, RawRepresentable, CaseIterable, Codabl
     case algPS384 = -38
     /// AlgPS512 RSASSA-PSS with SHA-512
     case algPS512 = -39
-    // /// AlgEdDSA EdDSA
-    // case algEdDSA = -8
+    /// AlgEdDSA EdDSA (Ed25519)
+    case algEdDSA = -8
 
     func hashAndCompare(data: Data, to compareHash: Data) -> Bool {
         switch self {
@@ -58,6 +58,9 @@ public enum COSEAlgorithmIdentifier: Int, RawRepresentable, CaseIterable, Codabl
             return SHA512.hash(data: data) == compareHash
         case .algRS1:
             return Insecure.SHA1.hash(data: data) == compareHash
+        case .algEdDSA:
+            // EdDSA signs the message directly and has no associated digest.
+            return false
         }
     }
 }
