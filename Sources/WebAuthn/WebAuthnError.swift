@@ -14,6 +14,11 @@
 /// An error that occured preparing or processing WebAuthn-related requests.
 @nonexhaustive
 public enum WebAuthnError: Error, Hashable, Sendable {
+    // MARK: CollectedClientData
+    case ceremonyTypeDoesNotMatch
+    case challengeDoesNotMatch
+    case originDoesNotMatch
+
     // MARK: Shared
     case attestedCredentialDataMissing
     case relyingPartyIDHashDoesNotMatch

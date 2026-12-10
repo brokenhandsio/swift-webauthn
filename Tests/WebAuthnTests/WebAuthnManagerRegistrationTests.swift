@@ -88,7 +88,7 @@ struct WebAuthnManagerRegistrationTests {
     func finishRegistrationFailsIfCeremonyTypeDoesNotMatch(keyConfiguration: TestKeyConfiguration) async throws {
         var clientDataJSON = TestClientDataJSON()
         clientDataJSON.type = "webauthn.get"
-        await #expect(throws: CollectedClientData.CollectedClientDataVerifyError.ceremonyTypeDoesNotMatch) {
+        await #expect(throws: WebAuthnError.ceremonyTypeDoesNotMatch) {
             try await finishRegistration(
                 clientDataJSON: clientDataJSON.jsonBytes,
                 attestationObject: keyConfiguration.attestationObject
@@ -103,7 +103,7 @@ struct WebAuthnManagerRegistrationTests {
     func finishRegistrationFailsIfChallengeDoesNotMatch(keyConfiguration: TestKeyConfiguration) async throws {
         var clientDataJSON = TestClientDataJSON()
         clientDataJSON.challenge = [0, 2, 4].base64URLEncodedString()
-        await #expect(throws: CollectedClientData.CollectedClientDataVerifyError.challengeDoesNotMatch) {
+        await #expect(throws: WebAuthnError.challengeDoesNotMatch) {
             try await finishRegistration(
                 challenge: [UInt8]("definitely another challenge".utf8),
                 clientDataJSON: clientDataJSON.jsonBytes,
@@ -120,7 +120,7 @@ struct WebAuthnManagerRegistrationTests {
         var clientDataJSON = TestClientDataJSON()
         clientDataJSON.origin = "https://random-origin.org"
         // `webAuthnManager` is configured with origin = https://example.com
-        await #expect(throws: CollectedClientData.CollectedClientDataVerifyError.originDoesNotMatch) {
+        await #expect(throws: WebAuthnError.originDoesNotMatch) {
             try await finishRegistration(
                 clientDataJSON: clientDataJSON.jsonBytes,
                 attestationObject: keyConfiguration.attestationObject

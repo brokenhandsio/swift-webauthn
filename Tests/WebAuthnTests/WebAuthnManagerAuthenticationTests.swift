@@ -91,7 +91,7 @@ struct WebAuthnManagerAuthenticationTests {
     func finishAuthenticationFailsIfCeremonyTypeDoesNotMatch(keyConfiguration: TestKeyConfiguration) throws {
         var clientDataJSON = TestClientDataJSON()
         clientDataJSON.type = "webauthn.create"
-        #expect(throws: CollectedClientData.CollectedClientDataVerifyError.ceremonyTypeDoesNotMatch) {
+        #expect(throws: WebAuthnError.ceremonyTypeDoesNotMatch) {
             try finishAuthentication(
                 clientDataJSON: clientDataJSON.jsonBytes,
                 signature: keyConfiguration.signer.signature,
