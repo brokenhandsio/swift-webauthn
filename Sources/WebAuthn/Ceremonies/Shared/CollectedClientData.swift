@@ -20,12 +20,6 @@ import Foundation
 /// A parsed version of the `clientDataJSON` received from the authenticator. The `clientDataJSON` is a
 /// representation of the options we passed to the WebAuthn API (`.get()`/ `.create()`).
 public struct CollectedClientData: Codable, Hashable, Sendable {
-    enum CollectedClientDataVerifyError: Error {
-        case ceremonyTypeDoesNotMatch
-        case challengeDoesNotMatch
-        case originDoesNotMatch
-    }
-
     public struct CeremonyType: UnreferencedStringEnumeration, Sendable {
         public var rawValue: String
         public init(_ rawValue: String) {
@@ -43,7 +37,7 @@ public struct CollectedClientData: Codable, Hashable, Sendable {
     public let challenge: URLEncodedBase64
     public let origin: String
 
-    func verify(storedChallenge: [UInt8], ceremonyType: CeremonyType, relyingPartyOrigin: String) throws(CollectedClientDataVerifyError) {
+    func verify(storedChallenge: [UInt8], ceremonyType: CeremonyType, relyingPartyOrigin: String) throws(WebAuthnError) {
         guard type == ceremonyType else { throw .ceremonyTypeDoesNotMatch }
         guard challenge == storedChallenge.base64URLEncodedString() else {
             throw .challengeDoesNotMatch
