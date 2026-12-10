@@ -41,10 +41,18 @@ let package = Package(
     products: [
         .library(name: "WebAuthn", targets: ["WebAuthn"])
     ],
+    traits: [
+        .trait(
+            name: "Configuration",
+            description: "Adds support for reading the configuration with swift-configuration."
+        ),
+        .default(enabledTraits: ["Configuration"]),
+    ],
     dependencies: [
         .package(url: "https://github.com/brokenhandsio/swift-cbor.git", from: "1.0.0-rc.1"),
         .package(url: "https://github.com/apple/swift-crypto.git", "3.8.1"..<"6.0.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.0.0"),
+        .package(url: "https://github.com/apple/swift-configuration.git", from: "1.0.0", traits: []),
         .package(url: "https://github.com/swiftlang/swift-docc-plugin.git", from: "1.1.0"),
     ],
     targets: [
@@ -55,6 +63,11 @@ let package = Package(
                 .product(name: "Crypto", package: "swift-crypto"),
                 .product(name: "_CryptoExtras", package: "swift-crypto"),
                 .product(name: "Logging", package: "swift-log"),
+                .product(
+                    name: "Configuration",
+                    package: "swift-configuration",
+                    condition: .when(traits: ["Configuration"])
+                ),
             ],
             swiftSettings: extraSettings
         ),
@@ -65,6 +78,11 @@ let package = Package(
                 .product(name: "CBOR", package: "swift-cbor"),
                 .product(name: "Crypto", package: "swift-crypto"),
                 .product(name: "_CryptoExtras", package: "swift-crypto"),
+                .product(
+                    name: "Configuration",
+                    package: "swift-configuration",
+                    condition: .when(traits: ["Configuration"])
+                ),
             ],
             swiftSettings: extraSettings
         ),
