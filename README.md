@@ -33,6 +33,15 @@ let webAuthnManager = WebAuthnManager(
 )
 ```
 
+With the default `Configuration` trait, the configuration can also be read with [swift-configuration](https://github.com/apple/swift-configuration) from the `relyingPartyID`, `relyingPartyName` and `relyingPartyOrigin` keys:
+
+```swift
+let config = ConfigReader(provider: EnvironmentVariablesProvider())
+let webAuthnManager = WebAuthnManager(
+    configuration: try WebAuthnManager.Configuration(config: config.scoped(to: "webauthn"))
+)
+```
+
 ### Registration
 
 For a registration ceremony use the following two methods:
